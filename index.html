@@ -163,6 +163,7 @@
       <div class="qtext en" id="qText"></div>
       <div id="qAns"></div>
       <p class="fb" id="qFb" aria-live="polite"></p>
+      <div id="qRev" class="hidden"></div>
       <div class="qnav">
         <button class="btn ghost sm" id="skipBtn" type="button">Skip →</button>
         <button class="btn ghost sm" id="finishBtn" type="button">Finish quiz</button>
@@ -442,8 +443,23 @@ function renderQ(){
   $('#qText').innerHTML = ANS.hl(q.q);
   const a = ansOf(cur), tr = triesOf(cur);
   ANS.render($('#qAns'), q, { locked: a !== undefined, onSubmit: v => pick(v) });
-  $('#qFb').className = 'fb' + (tr ? ' bad' : ''); $('#qFb').textContent = a === undefined ? (tr ? `✗ Not yet. Try again: ${3 - tr} ${3 - tr === 1 ? 'try' : 'tries'} left` : '') : (a ? '✓ You answered this correctly' : '✗ The correct answer is shown in your review');
+  $('#qFb').className = 'fb' + (tr ? ' bad' : ''); $('#qFb').textContent = a === undefined ? (tr ? `✗ Not yet. Try again: ${3 - tr} ${3 - tr === 1 ? 'try' : 'tries'} left` : '') : '';
+  $('#qAns').classList.toggle('hidden', a !== undefined);
+  $('#qRev').classList.add('hidden'); $('#qRev').innerHTML = '';
+  if (a !== undefined) showMyQ(cur);
   paintBar();
+}
+// a question the student has closed: their answer, the correct answer, the explanation, and a practice try
+async function showMyQ(i){
+  const box = $('#qRev'); box.dataset.i = i;
+  let R; try { R = await rpc('ta_my_q', { p_player: me.player_id, p_token: me.token, p_q: i }); } catch (err) { $('#qAns').classList.remove('hidden'); $('#qFb').textContent = ansOf(i) ? '✓ You answered this correctly' : '✗ You can see the correct answer in your review'; return; }
+  if (+box.dataset.i !== cur) return;
+  const q = Q.questions[i];
+  box.innerHTML = `<div class="rv-grid"><div class="rv-box ${R.correct ? 'ok' : 'bad'}"><b>${R.correct ? '✓ Your answer was correct' : '✗ Your answer'}${R.tries > 1 ? ` · ${R.tries} tries` : ''}</b><div class="rv-a ${R.correct ? 'ok' : 'bad'} en">${esc(ANS.ansText(q, R.answer))}</div></div><div class="rv-box ok"><b>✓ Correct answer</b>${ANS.keyHTML(q, R.key)}</div></div>
+    ${R.expl ? `<div class="clue"><b>💡 Explanation</b><div class="en">${esc(R.expl)}</div></div>` : ''}
+    ${R.correct ? '' : `<div class="rv-try"><h3>🔁 Try it again for practice</h3><p class="muted" style="margin:0 0 6px">This try is just for practice. It doesn't change your score.</p><div class="mq-try"></div><p class="fb"></p></div>`}`;
+  box.classList.remove('hidden');
+  if (!R.correct) tryIt($('.mq-try', box), $('.fb', box), q, R.key);
 }
 function paintBar(){
   if (!st) return;
@@ -477,7 +493,7 @@ async function pick(val){
       busy = false;
       if (r.finished) return refresh(false);
       const n = firstOpen(posOf(cur) + 1); if (n >= 0) { cur = n; renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
-    }, r.correct ? 1000 : 3500);
+    }, r.correct ? 1000 : 6000);
   } catch (err) {
     busy = false; ANS.unlock($('#qAns'));
     toast(err.message, 'bad');
