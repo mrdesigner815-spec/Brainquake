@@ -43,7 +43,8 @@ const GQ = (() => {
     let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (_) { data = txt; }
     if (!res.ok) {
       const code = (data && data.message) || 'NET';
-      const bq = /^BAD_QUESTION:(\d+)/.exec(code);
+      const bq = /^BAD_QUESTION:(\d+)/.exec(code), wc = /^WRONG_CLASS:([56][A-F])/.exec(code);
+      if (wc) { const err = new Error(`This practice is only for Class ${wc[1]}. Choose your real grade and section, and use the booklet of your own class.`); err.code = 'WRONG_CLASS'; err.klass = wc[1]; throw err; }
       const err = new Error(bq ? `Question ${bq[1]} is not complete. Check its text, choices and correct answer.` : (ERR[code] || ERR.NET)); err.code = bq ? 'BAD_QUESTION' : code; throw err;
     }
     return data;
