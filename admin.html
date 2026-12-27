@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700;800;900&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="style.css?v=20261227c">
 <style>
 .auth{max-width:440px;margin:30px auto}
 .auth .lock{width:64px;height:64px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.8rem;margin:0 auto 10px}
@@ -48,6 +48,7 @@
 .pc .stt.ok{color:var(--ok)}
 .pc .bar{height:5px;background:#e6ebf3;border-radius:99px;margin:6px 0 8px;overflow:hidden}
 .pc .bar i{display:block;height:100%;background:#2f8fd8;border-radius:99px}
+.kls{display:inline-block;font:700 .62rem Lexend;background:#ede7ff;color:#5b21b6;border-radius:6px;padding:1px 5px;vertical-align:middle}
 .sq{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;direction:ltr}
 .sq span,.sq button{border:0;padding:0;cursor:pointer;aspect-ratio:1;border-radius:4px;background:var(--none);font-family:"Lexend";font-size:.58rem;display:grid;place-items:center;color:#8a94a8;font-weight:700}
 .sq span.ok,.sq button.ok{background:var(--ok);color:#fff}.sq span.bad,.sq button.bad{background:var(--bad);color:#fff}.sq button:hover{outline:2px solid #7b2ff7;outline-offset:1px}
@@ -327,7 +328,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <p class="foot"><span class="en">Brainquake</span><br>Ajyal Al-Mawahib Schools · Dammam<br><b class="credit en">Created by Mr. Hamada Dife</b></p>
 <script src="bg.js?v=20261227b"></script>
-<script src="common.js?v=20261227"></script>
+<script src="common.js?v=20261227c"></script>
 <script src="fun.js?v=20261227"></script>
 <script src="answers.js?v=20261227"></script>
 <script src="themes.js?v=20261227"></script>
@@ -609,7 +610,7 @@ function renderCards(){
     const stt = p.finished ? '<span class="stt ok">✓ Finished' + (p.fsecs != null && D.session.mode !== 'host' ? ' · ' + mmss(p.fsecs) : '') + '</span>'
       : !p.started ? '<span class="stt">Waiting to start</span>' : `<span class="stt">Answered ${p.answered} / ${total}${p.streak >= 2 ? ' · 🔥' + p.streak : ''}</span>`;
     return `<div class="pc ${p.finished ? 'done' : ''}"><button class="kick" title="Remove student" aria-label="Remove ${esc(p.name)}" data-kick="${p.id}" data-name="${esc(p.name)}">×</button>
-      <div class="h">${FUN.avatar(p.avatar, 34)}<span class="nm">${esc(p.name)}</span><span class="pts">${p.score}/${total}</span></div>${stt}
+      <div class="h">${FUN.avatar(p.avatar, 34)}<span class="nm">${esc(p.name)}${p.klass ? ` <span class="kls">${esc(p.klass)}</span>` : ''}</span><span class="pts">${p.score}/${total}</span></div>${stt}
       <div class="bar"><i style="width:${p.answered / total * 100}%"></i></div><div class="sq">${sq}</div>
       <div class="ppts">${(p.points||0).toLocaleString('en')} pts</div></div>`;
   }).join('');
@@ -644,7 +645,7 @@ async function openStuQ(pid, qi){
     const wrongs = Object.keys(M.mine).map(Number).filter(j => !M.mine[String(j)].correct).sort((a, b) => a - b);
     const nextWrong = wrongs.find(j => j > i), prevWrong = [...wrongs].reverse().find(j => j < i);
     d.innerHTML = `<div class="modal" style="max-width:760px;max-height:90vh;overflow:auto">
-      <h3 style="display:flex;align-items:center;gap:8px">${FUN.avatar(M.avatar, 34)}<span>${esc(M.name)} · Question ${i + 1} / ${total}</span></h3>
+      <h3 style="display:flex;align-items:center;gap:8px">${FUN.avatar(M.avatar, 34)}<span>${esc(M.name)}${M.klass ? ' (' + esc(M.klass) + ')' : ''} · Question ${i + 1} / ${total}</span></h3>
       <div class="sqm-dots">${dots}</div>
       <div class="sqm-nav"><button type="button" class="btn ghost sm" data-go="${i - 1}" ${i === 0 ? 'disabled' : ''}>← Previous</button><button type="button" class="btn ghost sm" data-go="${i + 1}" ${i + 1 >= total ? 'disabled' : ''}>Next →</button>
         <span class="grow"></span><button type="button" class="btn ghost sm" data-go="${prevWrong ?? -1}" ${prevWrong == null ? 'disabled' : ''}>← Previous mistake</button><button type="button" class="btn ghost sm" data-go="${nextWrong ?? -1}" ${nextWrong == null ? 'disabled' : ''}>Next mistake →</button></div>
@@ -837,7 +838,7 @@ $('#xlsBtn').onclick = async () => {
 
 async function loadXlsTools(){
   if (!window.ExcelJS) await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
-  if (!window.TA_XLSX || !TA_XLSX.buildKPI) await loadScript('diag.js?v=3');
+  if (!window.TA_XLSX || !TA_XLSX.buildKPI) await loadScript('diag.js?v=4');
 }
 function saveXlsx(buf, name){
   const a = document.createElement('a');

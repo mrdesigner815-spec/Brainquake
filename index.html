@@ -11,7 +11,7 @@
 <meta property="og:description" content="Join the challenge, pick your dream job and discover the rule yourself.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@400;600;700;800;900&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="style.css?v=20261227c">
 <style>
 .join h1{text-align:center}
 .join .lead{text-align:center;margin:0 0 6px}
@@ -112,7 +112,11 @@
       <form id="joinForm" novalidate>
         <div class="codechip hidden" id="codeChip"><span>✓ Challenge code</span><b class="en" id="codeVal"></b><button type="button" class="btn ghost sm" id="chgCode">Change</button></div>
         <label class="field" id="pinWrap"><span>Challenge code</span><input id="pin" class="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000" required></label>
-        <label class="field"><span>Your real name</span><input id="name" maxlength="30" autocomplete="name" placeholder="e.g. Faisal Ahmed" autocapitalize="words" required></label>
+        <div class="join-row">
+          <label class="field jr-name"><span>Your real name</span><input id="name" maxlength="30" autocomplete="name" placeholder="e.g. Faisal Ahmed" autocapitalize="words" required></label>
+          <label class="field jr-cls"><span>🏫 Grade</span><select id="grade" required><option value="">Choose</option><option value="5">Grade 5</option><option value="6">Grade 6</option></select></label>
+          <label class="field jr-cls"><span>Section</span><select id="section" required><option value="">Choose</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+        </div>
         <p class="muted" style="margin:-4px 0 8px;font-size:.85rem">Write your real first name. Nicknames are not allowed. <button type="button" class="linkbtn" id="useJob">Use my job name</button></p>
         <div class="field"><span>Pick your dream job: <b id="budName" style="color:var(--green)"></b></span>
           <div class="buds" id="buds" role="radiogroup" aria-label="Dream jobs"></div></div>
@@ -241,7 +245,7 @@
 <div class="pausebox hidden" id="pauseBox"><div>⏸️ The quiz is paused<br><small style="font-weight:600">Wait for your teacher. The timer will continue from where it stopped.</small></div></div>
 
 <script src="bg.js?v=20261227b"></script>
-<script src="common.js?v=20261227"></script>
+<script src="common.js?v=20261227c"></script>
 <script src="fun.js?v=20261227"></script>
 <script src="answers.js?v=20261227"></script>
 <script src="themes.js?v=20261227"></script>
@@ -289,6 +293,7 @@ function paintCode(){
 $('#useJob').onclick = () => { $('#name').value = FUN.avatarName(budPick); $('#joinErr').textContent = ''; };
 $('#chgCode').onclick = () => { pin.value = ''; $('#pinWrap').classList.remove('hidden'); $('#codeChip').classList.add('hidden'); pin.focus(); };
 paintCode();
+{ const k = localStorage.getItem('ta_class'); if (k && /^[56][A-F]$/.test(k)) { $('#grade').value = k[0]; $('#section').value = k[1]; } }
 
 $('#joinForm').addEventListener('submit', async e => {
   e.preventDefault(); FUN.unlock();
@@ -297,9 +302,12 @@ $('#joinForm').addEventListener('submit', async e => {
   if (code.length !== 6) return $('#joinErr').textContent = 'The code has 6 digits.';
   if (name.length < 2) return $('#joinErr').textContent = GQ.ERR.BAD_NAME;
   if (!/^[A-Za-z\u0621-\u064A]+([ '\-][A-Za-z\u0621-\u064A]+)*( [0-9]{1,2})?$/.test(name) || /(.)\1\1/i.test(name)) return $('#joinErr').textContent = GQ.ERR.NAME_RULE;
+  const grade = $('#grade').value, section = $('#section').value;
+  if (!grade || !section) return $('#joinErr').textContent = 'Choose your grade and your section.';
+  const klass = grade + section; localStorage.setItem('ta_class', klass);
   const b = $('#joinBtn'); b.disabled = true; b.textContent = 'Joining...';
   try {
-    const r = await rpc('ta_join', { p_code: code, p_name: name, p_avatar: budPick });
+    const r = await rpc('ta_join', { p_code: code, p_name: name, p_avatar: budPick, p_class: klass });
     me = { player_id: r.player_id, token: r.token, code, name: r.name };
     localStorage.setItem(storeKey(code), JSON.stringify(me));
     localStorage.setItem('ta_last', code);

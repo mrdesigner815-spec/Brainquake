@@ -9,6 +9,7 @@ const GQ = (() => {
     NAME_TAKEN: 'This name is already in the challenge. Add your family name.',
     NAME_RULE: 'This name is not accepted. Please write your real name, for example: Faisal, Omar, Abdullah, Khalid Ahmed, or محمد. Nicknames and rude words are not allowed. You can also tap "Use my job name".',
     BAD_NAME: 'Type a name of 2 to 30 letters.',
+    BAD_CLASS: 'Choose your grade and your section.',
     FULL: 'The challenge is full.',
     NOT_STARTED: 'The challenge has not started yet.',
     PAUSED: 'The challenge is paused. Wait for your teacher.',

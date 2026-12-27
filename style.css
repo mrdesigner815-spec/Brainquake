@@ -443,3 +443,8 @@ details.ai summary small{flex-basis:100%;color:var(--muted)}
 @keyframes bqPulse{0%,82%,100%{filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}88%{filter:drop-shadow(0 0 18px #ffd23f) drop-shadow(0 12px 22px rgba(0,0,0,.35))}}
 @keyframes bqQuake{0%,80%,100%{transform:none}83%{transform:translateX(-3px) rotate(-2deg)}86%{transform:translateX(3px) rotate(2deg)}89%{transform:translateX(-2px)}92%{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){.hero-seis svg,.hero-emb img,.hero-t span:last-child{animation:none!important}}
+
+/* name + grade + section on one row */
+.join-row{display:grid;grid-template-columns:1fr 120px 100px;gap:10px;align-items:end}
+.join-row .field{margin:12px 0}
+@media (max-width:560px){.join-row{grid-template-columns:1fr 1fr}.join-row .jr-name{grid-column:1/-1}}

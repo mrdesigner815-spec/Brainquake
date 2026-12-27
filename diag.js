@@ -125,7 +125,7 @@
     for (let q = 0; q < D.total; q++) cols.push('Q' + (q + 1));
     R.addRow(cols).eachCell(head);
     D.players.forEach((p, i) => {
-      const row = [i + 1, p.name, cls, p.score, D.total, Math.round(p.score / D.total * 100), p.points || 0, p.answered,
+      const row = [i + 1, p.name, p.klass || cls, p.score, D.total, Math.round(p.score / D.total * 100), p.points || 0, p.answered,
         p.secs != null ? mmss(p.fsecs ?? p.secs) : '', p.finished ? 'Finished' : p.started ? 'Not finished' : 'Not started'];
       for (let q = 0; q < D.total; q++) { const a = p.ans[String(q)]; row.push(a === true ? '✓' : a === false ? '✗' : '-'); }
       R.addRow(row);
@@ -357,8 +357,8 @@
     const people = new Map();
     rows.slice().sort((a, b) => (a.D.session.created_at || '').localeCompare(b.D.session.created_at || '')).forEach(x => {
       x.st.forEach(y => {
-        const key = x.cls + '|' + y.p.name.trim().toLowerCase();
-        if (!people.has(key)) people.set(key, { cls: x.cls, name: y.p.name.trim(), list: [] });
+        const kc = y.p.klass || x.cls, key = kc + '|' + y.p.name.trim().toLowerCase();
+        if (!people.has(key)) people.set(key, { cls: kc, name: y.p.name.trim(), list: [] });
         const needs = [...x.A.unitsShown.filter(u => y.unit[u].pct < 60 && u !== 'All units'), ...x.A.skills.filter(k => y.skill[k].pct < 60)];
         people.get(key).list.push({ pct: y.pct, title: `${x.title} (${x.D.session.code})`, needs });
       });
