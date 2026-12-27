@@ -94,7 +94,7 @@
   }
   sp.classList.add('bq');
   sp.innerHTML = `<div class="fx-sp-in">${burst}
-    <svg class="bq-cracks" viewBox="0 0 400 400" aria-hidden="true"><polyline points="200,200 237,208 270,207 295,238 334,208 358,252"/><polyline points="200,200 223,230 251,248 255,286 299,290 295,336"/><polyline points="200,200 204,238 207,270 192,302 159,328 214,365"/><polyline points="200,200 176,230 145,244 110,249 98,287 85,320"/><polyline points="200,200 163,192 133,221 99,185 68,222 39,241"/><polyline points="200,200 166,184 140,164 131,125 81,139 72,94"/><polyline points="200,200 194,162 180,133 180,100 140,80 125,52"/><polyline points="200,200 212,164 238,141 243,107 249,75 283,56"/><polyline points="200,200 235,184 261,166 299,176 329,162 342,114"/></svg>
+    <svg class="bq-cracks" viewBox="0 0 400 400" aria-hidden="true"><polyline points="303,222 334,217 354,261 394,217 414,270"/><polyline points="263,284 296,295 289,339 340,335 328,385"/><polyline points="209,305 211,335 186,364 144,387 214,425"/><polyline points="134,281 95,285 57,282 52,327 43,361"/><polyline points="97,180 70,237 36,179 7,230 -19,251"/><polyline points="106,154 85,129 86,81 28,108 26,57"/><polyline points="184,96 162,71 167,38 117,24 103,-3"/><polyline points="234,101 272,86 270,51 273,19 311,4"/><polyline points="296,157 319,135 360,159 386,143 395,87"/></svg>
     <span class="bq-ring r1"></span><span class="bq-ring r2"></span><span class="bq-ring r3"></span>
     <div class="fx-logo bq-logo"><img src="assets/bq-emblem.svg" alt="" width="150" height="150"></div>
     <div class="fx-title bq-title"><b>Brain</b><span>quake</span></div>
