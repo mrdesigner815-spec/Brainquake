@@ -81,7 +81,7 @@
   // ---- opening splash (once per visit) ----
   const KEY = 'ta_splash_' + location.pathname;
   let seen = false;
-  try { seen = !!sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, '1'); } catch (e) { seen = true; }
+  try { seen = !!sessionStorage.getItem(KEY) && !/at=/.test(location.search); sessionStorage.setItem(KEY, '1'); } catch (e) { seen = true; }
   if (reduce || seen) return;
   const sp = document.createElement('div');
   sp.className = 'fx-splash';
@@ -104,6 +104,8 @@
   document.body.appendChild(sp);
   const close = () => { if (!sp.isConnected) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 500); };
   sp.addEventListener('click', close);
-  setTimeout(close, 2800);
+  const AT = new URLSearchParams(location.search).get('at');
+  if (AT !== null) { requestAnimationFrame(() => setTimeout(() => document.getAnimations().forEach(a => { try { a.pause(); a.currentTime = +AT * 1000; } catch (e) {} }), 50)); }
+  else setTimeout(close, 2800);
   addEventListener('keydown', close, { once: true });
 })();
