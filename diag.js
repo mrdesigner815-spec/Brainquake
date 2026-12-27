@@ -374,6 +374,66 @@
       ST.getRow(s2).height = Math.max(18, 15 * Math.ceil(Math.max(last.title.length / 34, n.value.length / 42)) + 3);
       s2++;
     });
+    // ---- one KPI tab for each class that is not one of the teacher's own classes
+    const OWN = new Set(rows.map(x => x.cls).filter(c => /^[56][A-F]$/.test(c)));
+    const outside = new Map();
+    rows.forEach(x => x.st.forEach(y => {
+      const kc = (y.p.klass || '').toUpperCase();
+      if (!kc || OWN.has(kc)) return;
+      if (!outside.has(kc)) outside.set(kc, []);
+      const needs = [...x.A.unitsShown.filter(u => y.unit[u].pct < 60 && u !== 'All units'), ...x.A.skills.filter(k => y.skill[k].pct < 60)];
+      outside.get(kc).push({ name: y.p.name.trim(), pct: y.pct, title: x.title, code: x.D.session.code, date: x.date, sess: x.cls, needs });
+    }));
+    const outLinks = [];
+    [...outside.keys()].sort().forEach(kc => {
+      const L = outside.get(kc), nm = safeName('KPI ' + kc);
+      outLinks.push([kc, nm, L.length]);
+      const O = wb.addWorksheet(nm, { properties: { tabColor: { argb: 'FFFB8C00' } },
+        pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+      [24, 34, 10, 12, 12, 10, 14, 44].forEach((w, i) => O.getColumn(i + 1).width = w);
+      const op = (row, col, v, style) => { const c = O.getCell(row, col); c.value = v; if (style) Object.assign(c, style); return c; };
+      let o = 1;
+      op(o, 1, `KPI · Class ${kc}`, { font: { bold: true, size: 18, color: { argb: 'FFE65100' } } }); o++;
+      op(o, 1, `Students who chose Class ${kc} when they joined. This class is not one of your classes.`, { font: { italic: true, color: { argb: 'FF616161' } } }); o += 2;
+      const ps = L.map(v => v.pct), names = new Set(L.map(v => v.name.toLowerCase()));
+      const av = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : 0;
+      const tl = [['Students', names.size, null], ['Attempts', L.length, null], ['Average score', av, '%'],
+        ['Mastered (80%+)', ps.length ? Math.round(ps.filter(p => p >= 80).length / ps.length * 100) : 0, '%'],
+        ['Needs support (<60%)', ps.length ? Math.round(ps.filter(p => p < 60).length / ps.length * 100) : 0, '%']];
+      const tc = [1, 2, 4, 6, 8, 9];
+      tl.forEach(([lab, v, unit], i) => {
+        const c0 = tc[i], c1 = tc[i + 1] - 1;
+        if (c1 > c0) { O.mergeCells(o, c0, o, c1); O.mergeCells(o + 1, c0, o + 1, c1); }
+        const a = O.getCell(o, c0); a.value = lab; a.font = { bold: true, color: { argb: 'FFFFFFFF' } }; a.alignment = { horizontal: 'center' };
+        a.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ['FF3949AB', 'FF00897B', 'FF5E35B1', 'FF43A047', 'FFE53935'][i] } };
+        const b = O.getCell(o + 1, c0); b.value = unit ? v / 100 : v; if (unit) b.numFmt = '0%';
+        b.font = { bold: true, size: 18 }; b.alignment = { horizontal: 'center', vertical: 'middle' };
+        b.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF5F5F5' } }; b.border = box;
+      });
+      O.getRow(o + 1).height = 32; o += 3;
+      ['Name', 'Challenge', 'Code', 'Booklet of', 'Date', 'Score', 'Level', 'Needs study'].forEach((h, i) => { const c = O.getCell(o, i + 1); c.value = h; head(c); });
+      O.getRow(o).height = 26; o++;
+      L.slice().sort((a, b) => a.name.localeCompare(b.name) || b.pct - a.pct).forEach(v => {
+        [v.name, v.title, v.code, v.sess, v.date].forEach((val, i) => { const c = op(o, i + 1, val); c.border = box; c.alignment = { vertical: 'middle', wrapText: i === 1, horizontal: i > 1 ? 'center' : 'left' }; });
+        pctCell(O.getCell(o, 6), v.pct);
+        const l = op(o, 7, level(v.pct).name); l.border = box; l.alignment = { horizontal: 'center' };
+        const n = op(o, 8, v.needs.length ? v.needs.join(', ') : 'Nothing below 60%'); n.border = box; n.alignment = { wrapText: true, vertical: 'middle' };
+        if (v.needs.length) n.font = { color: { argb: 'FFC62828' } };
+        O.getRow(o).height = 30; o++;
+      });
+      const byName = [...names].map(k => { const m = L.filter(v => v.name.toLowerCase() === k); return { label: m[0].name, pct: Math.round(m.reduce((a, b) => a + b.pct, 0) / m.length) }; });
+      const ch = barChart(makeCanvas, `Class ${kc} · average score by student`, byName, 560);
+      O.addImage(wb.addImage({ base64: ch.b64, extension: 'png' }), { tl: { col: 0, row: o + 1 }, ext: { width: ch.w, height: ch.h }, editAs: 'oneCell' });
+      O.views = [{ state: 'frozen', ySplit: 6 }];
+    });
+    if (outLinks.length) {
+      let q = K.rowCount + 2;
+      K.getCell(q, 1).value = 'Students from other classes'; K.getCell(q, 1).font = { bold: true, size: 13, color: { argb: 'FFE65100' } }; q++;
+      outLinks.forEach(([kc, nm, n]) => {
+        K.getCell(q, 1).value = `Class ${kc}`; K.getCell(q, 2).value = `${n} attempt${n === 1 ? '' : 's'}`;
+        const c = K.getCell(q, 3); c.value = { text: 'Open ›', hyperlink: `#'${nm}'!A1` }; c.font = { color: { argb: 'FF1565C0' }, underline: true }; q++;
+      });
+    }
     ST.views = [{ state: 'frozen', ySplit: 4 }];
     wb.views = [{ activeTab: 0 }];
     return wb;
