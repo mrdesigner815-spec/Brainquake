@@ -7,7 +7,7 @@ const GQ = (() => {
     NO_SESSION: 'Wrong challenge code. Scan the QR again or type the number from the screen.',
     ENDED: 'This challenge has ended.',
     NAME_TAKEN: 'This name is already in the challenge. Add your family name.',
-    NAME_RULE: 'This name is not accepted. Please write your real name, for example: Faisal, Omar, Abdullah, Khalid Ahmed, or محمد. Nicknames and rude words are not allowed. You can also tap "Use my job name".',
+    NAME_RULE: 'Write your real first name and family name, so your teacher knows who you are. For example: Faisal Alqahtani or محمد الملحم. Nicknames, short names and rude words are not allowed.',
     BAD_NAME: 'Type a name of 2 to 30 letters.',
     BAD_CLASS: 'Choose your grade and your section.',
     FULL: 'The challenge is full.',
