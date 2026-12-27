@@ -92,15 +92,18 @@
     const d = 140 + Math.random() * 120;
     burst += `<span class="fx-b" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;animation-delay:${.35 + i * .02}s">${svg(KINDS[i % 4], COLS[i % 4])}</span>`;
   }
+  sp.classList.add('bq');
   sp.innerHTML = `<div class="fx-sp-in">${burst}
-    <div class="fx-logo"><img src="assets/emblem.svg" alt="" width="150" height="150"></div>
-    <div class="fx-title">Brain<span>quake</span></div>
+    <svg class="bq-cracks" viewBox="0 0 400 400" aria-hidden="true"><polyline points="298,219 321,226 342,240 369,233 392,239"/><polyline points="345,229 372,174"/><polyline points="272,270 284,292 297,311 309,333 343,334"/><polyline points="300,309 267,361"/><polyline points="218,298 213,323 206,348 215,371 219,395"/><polyline points="217,347 159,369"/><polyline points="144,283 136,306 125,327 125,355 119,378"/><polyline points="127,329 172,372"/><polyline points="113,249 90,258 68,268 50,284 22,283"/><polyline points="65,261 27,214"/><polyline points="102,179 77,182 54,178 30,172 5,178"/><polyline points="55,171 28,226"/><polyline points="132,127 113,112 110,82 95,63 77,48"/><polyline points="100,91 133,39"/><polyline points="185,101 180,78 178,54 167,31 187,4"/><polyline points="183,53 241,31"/><polyline points="243,110 257,90 263,66 271,43 302,33"/><polyline points="273,71 228,28"/><polyline points="289,154 316,157 334,138 362,142 377,115"/><polyline points="335,139 324,78"/></svg>
+    <span class="bq-ring r1"></span><span class="bq-ring r2"></span><span class="bq-ring r3"></span>
+    <div class="fx-logo bq-logo"><img src="assets/emblem.svg" alt="" width="150" height="150"></div>
+    <div class="fx-title bq-title"><b>Brain</b><span>quake</span></div>
+    <svg class="bq-seis" viewBox="0 0 300 40" aria-hidden="true"><polyline points="0,20 40,20 52,20 58,6 64,34 70,10 76,30 82,14 88,26 94,20 130,20 140,20 146,2 152,38 158,8 164,32 170,16 176,24 182,20 300,20"/></svg>
     <div class="fx-tag">DISCOVER · THINK · SHINE</div>
-    <div class="fx-tiles">${COLS.slice(0, 4).map((c, i) => `<i style="background:${c};animation-delay:${.9 + i * .08}s">${svg(KINDS[i], '#fff')}</i>`).join('')}</div>
   </div>`;
   document.body.appendChild(sp);
   const close = () => { if (!sp.isConnected) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 500); };
   sp.addEventListener('click', close);
-  setTimeout(close, 1800);
+  setTimeout(close, 2800);
   addEventListener('keydown', close, { once: true });
 })();
