@@ -1,4 +1,4 @@
-/* Talent Arena: question-screen themes. Our own scenes and names, drawn here in SVG and CSS. */
+/* Brainquake: question-screen themes. Our own scenes and names, drawn here in SVG and CSS. */
 const THEMES = (() => {
   const SUB = '<svg viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="30" cy="24" rx="24" ry="12" fill="#ffd23f"/><rect x="22" y="6" width="14" height="10" rx="4" fill="#ffd23f"/><rect x="28" y="0" width="3" height="8" fill="#e0a800"/><circle cx="20" cy="24" r="4" fill="#5ec8ff" stroke="#e0a800" stroke-width="2"/><circle cx="32" cy="24" r="4" fill="#5ec8ff" stroke="#e0a800" stroke-width="2"/><circle cx="44" cy="24" r="4" fill="#5ec8ff" stroke="#e0a800" stroke-width="2"/><path d="M54 24l8-7v14z" fill="#e0a800"/></svg>';
   const PYR = '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 2 38 30H2z" fill="#f2b84b"/><path d="M20 2 38 30H20z" fill="#d18f2a"/></svg>';

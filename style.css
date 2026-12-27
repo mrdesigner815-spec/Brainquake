@@ -153,7 +153,7 @@ body.fx .card,body.fx .stage{box-shadow:0 14px 40px rgba(0,0,0,.22)}
 @keyframes fxBurst{0%{opacity:1;transform:translate(0,0) scale(.3)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(200deg)}}
 @media (prefers-reduced-motion:reduce){.fx-bg,.fx-glow,.fx-grid,.fx-s{animation:none!important}.fx-s{display:none}}
 
-/* ================= Talent Arena look ================= */
+/* ================= Brainquake look ================= */
 h1,h2,.brand b,.hero-t,.hero-ar,.fx-title,.fx-ar{font-family:"Baloo Bhaijaan 2","Cairo",sans-serif}
 .wrap{max-width:980px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:rgba(255,255,255,.96);border-radius:18px;padding:6px 14px 6px 8px;box-shadow:0 8px 22px rgba(0,0,0,.2)}

@@ -1,4 +1,4 @@
-/* Talent Arena: question bank editor and AI question helper (teacher page). */
+/* Brainquake: question bank editor and AI question helper (teacher page). */
 const EDITOR = (() => {
   const { rpc, $, $$, esc, toast, ask } = GQ;
   let tok = () => null, onDone = () => {}, E = null;

@@ -1,4 +1,4 @@
-/* Talent Arena · Excel export with a Diagnostic analysis chart tab.
+/* Brainquake · Excel export with a Diagnostic analysis chart tab.
    build(ExcelJS, makeCanvas, D, T) returns an ExcelJS workbook.
    D = dashboard data (session, total, players with ans), T = ta_admin_tags (sections, tags, qs, title). */
 (function (root) {
@@ -107,7 +107,7 @@
 
   function build(ExcelJS, makeCanvas, D, T) {
     const wb = new ExcelJS.Workbook();
-    wb.creator = 'Talent Arena';
+    wb.creator = 'Brainquake';
     addChallenge(wb, makeCanvas, D, T, 'Results', 'Diagnostic analysis chart');
     wb.views = [{ activeTab: 1 }];
     return wb;
@@ -254,7 +254,7 @@
   // ---------- one KPI workbook for many challenges
   const safeName = n => n.replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31);
   function buildKPI(ExcelJS, makeCanvas, list) {
-    const wb = new ExcelJS.Workbook(); wb.creator = 'Talent Arena';
+    const wb = new ExcelJS.Workbook(); wb.creator = 'Brainquake';
     const K = wb.addWorksheet('KPI Dashboard', { properties: { tabColor: { argb: 'FF1A237E' } },
       pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
     const ST = wb.addWorksheet('Students', { properties: { tabColor: { argb: 'FF00897B' } },
@@ -281,7 +281,7 @@
     [24, 34, 10, 12, 10, 10, 10, 11, 10, 10, 12, 13, 26, 12, 12].forEach((w, i) => K.getColumn(i + 1).width = w);
     let r = 1;
     const put = (row, col, v, style) => { const c = K.getCell(row, col); c.value = v; if (style) Object.assign(c, style); return c; };
-    put(r, 1, 'Talent Arena · KPI Dashboard', { font: { bold: true, size: 18, color: { argb: 'FF1A237E' } } }); r++;
+    put(r, 1, 'Brainquake · KPI Dashboard', { font: { bold: true, size: 18, color: { argb: 'FF1A237E' } } }); r++;
     put(r, 1, `Made ${new Date().toISOString().slice(0, 10)} · ${rows.length} challenges · Use the tabs at the bottom, or the links in the table, to open each challenge.`, { font: { italic: true, color: { argb: 'FF616161' } } }); r += 2;
     const all = rows.flatMap(x => x.pcts);
     const attempts = all.length;

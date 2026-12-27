@@ -1,4 +1,4 @@
-/* Talent Arena: animated background and opening splash. Our own design (no third-party art). */
+/* Brainquake: animated background and opening splash. Our own design (no third-party art). */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const P = {
@@ -94,7 +94,7 @@
   }
   sp.innerHTML = `<div class="fx-sp-in">${burst}
     <div class="fx-logo"><img src="assets/emblem.svg" alt="" width="150" height="150"></div>
-    <div class="fx-title">Talent <span>Arena</span></div>
+    <div class="fx-title">Brain<span>quake</span></div>
     <div class="fx-tag">DISCOVER · THINK · SHINE</div>
     <div class="fx-tiles">${COLS.slice(0, 4).map((c, i) => `<i style="background:${c};animation-delay:${.9 + i * .08}s">${svg(KINDS[i], '#fff')}</i>`).join('')}</div>
   </div>`;

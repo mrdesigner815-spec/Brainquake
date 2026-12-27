@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher Dashboard | Talent Arena</title>
+<title>Teacher Dashboard | Brainquake</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1b2f6e">
 <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
@@ -193,7 +193,7 @@
 </head>
 <body>
 <div class="wrap wide">
-  <header class="top"><a class="brand" href="admin.html" aria-label="Talent Arena"><img src="assets/emblem.svg" alt="" width="44" height="44"><span><b class="en">Talent <i>Arena</i></b><small>Teacher Dashboard</small></span></a>
+  <header class="top"><a class="brand" href="admin.html" aria-label="Brainquake"><img src="assets/emblem.svg" alt="" width="44" height="44"><span><b class="en">Brain<i>quake</i></b><small>Teacher Dashboard</small></span></a>
     <div id="acct" class="hidden" style="display:flex;gap:8px">
       <button class="sound" id="snd" type="button" aria-label="Sound">🔊</button>
       <button class="btn ghost sm" id="pwBtn" type="button">Change password</button>
@@ -324,13 +324,13 @@
 
 <div class="late-join hidden" id="lateJoin" title="Click to make it bigger" role="button" aria-label="Join code for late students"><div class="lq" id="lateQr"></div><div class="lt"><small>Late? Scan or go to the site</small>Code<b id="lateCode"></b></div></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<p class="foot"><span class="en">Talent Arena</span><br>Ajyal Al-Mawahib Schools · Dammam<br><b class="credit en">Created by Mr. Hamada Dife</b></p>
-<script src="bg.js"></script>
-<script src="common.js?v=20261225"></script>
-<script src="fun.js"></script>
-<script src="answers.js?v=20261225b"></script>
-<script src="themes.js"></script>
-<script src="editor.js"></script>
+<p class="foot"><span class="en">Brainquake</span><br>Ajyal Al-Mawahib Schools · Dammam<br><b class="credit en">Created by Mr. Hamada Dife</b></p>
+<script src="bg.js?v=20261227"></script>
+<script src="common.js?v=20261227"></script>
+<script src="fun.js?v=20261227"></script>
+<script src="answers.js?v=20261227"></script>
+<script src="themes.js?v=20261227"></script>
+<script src="editor.js?v=20261227"></script>
 <script>
 (() => {
 const { rpc, $, $$, esc, mmss, longLeft, fmtDate, toast, ask, confetti } = GQ;
@@ -550,7 +550,7 @@ function celebrate(){
   document.querySelectorAll('.celeb').forEach(x => x.remove());
   const s = D.session, d = document.createElement('div'); d.className = 'celeb';
   d.innerHTML = `<div class="celeb-lights"><i></i><i></i><i></i></div><div class="celeb-in">
-    <h1 class="celeb-t">🏆 Champions of the Arena</h1><div class="celeb-sub">${s.class_name ? 'Class ' + esc(s.class_name) + ' · ' : ''}${esc(s.title)}</div>
+    <h1 class="celeb-t">🏆 Brainquake Champions</h1><div class="celeb-sub">${s.class_name ? 'Class ' + esc(s.class_name) + ' · ' : ''}${esc(s.title)}</div>
     <div class="celeb-pod">${[1, 0, 2].filter(i => t[i]).map(i => `<div class="cp cp${i + 1}"><div class="cp-who">${FUN.avatar(t[i].avatar, i === 0 ? 150 : 112)}<div class="cp-medal">${['🥇', '🥈', '🥉'][i]}</div><div class="cp-name">${esc(t[i].name)}</div><div class="cp-pts">${val(t[i])}${s.mode === 'host' ? ' pts' : ''}</div></div><div class="cp-bar"><span>${i + 1}</span></div></div>`).join('')}</div>
     <p class="celeb-all" id="celebAll"></p>
     <button class="btn primary celeb-x" type="button">Continue →</button></div>`;
@@ -795,7 +795,7 @@ $('#xlsBtn').onclick = async () => {
     const d = new Date().toISOString().slice(0, 10);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-    a.download = `Talent-Arena_${D.session.class_name ? D.session.class_name + '_' : ''}${D.session.code}_${d}.xlsx`;
+    a.download = `Brainquake_${D.session.class_name ? D.session.class_name + '_' : ''}${D.session.code}_${d}.xlsx`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   } catch (e) { console.error(e); toast('Could not make the Excel file.', 'bad'); }
   finally { btn.disabled = false; btn.textContent = label; }
@@ -803,7 +803,7 @@ $('#xlsBtn').onclick = async () => {
 
 async function loadXlsTools(){
   if (!window.ExcelJS) await loadScript('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
-  if (!window.TA_XLSX || !TA_XLSX.buildKPI) await loadScript('diag.js?v=2');
+  if (!window.TA_XLSX || !TA_XLSX.buildKPI) await loadScript('diag.js?v=3');
 }
 function saveXlsx(buf, name){
   const a = document.createElement('a');
@@ -818,7 +818,7 @@ $('#kpiBtn').onclick = async () => {
     const all = await guard(() => rpc('ta_admin_export', { p_tok: tok })); if (!all) return;
     if (!all.length) return toast('No challenge has results yet.');
     const wb = TA_XLSX.buildKPI(window.ExcelJS, mkCanvas, all.map(x => ({ D: x, T: x.T })));
-    saveXlsx(await wb.xlsx.writeBuffer(), `Talent-Arena_KPI_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    saveXlsx(await wb.xlsx.writeBuffer(), `Brainquake_KPI_${new Date().toISOString().slice(0, 10)}.xlsx`);
   } catch (e) { console.error(e); toast('Could not make the KPI file.', 'bad'); }
   finally { btn.disabled = false; btn.textContent = label; }
 };

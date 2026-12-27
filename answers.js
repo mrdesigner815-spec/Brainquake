@@ -1,4 +1,4 @@
-/* Talent Arena: answer widgets for each question type: mcq, tf, type, order. */
+/* Brainquake: answer widgets for each question type: mcq, tf, type, order. */
 const ANS = (() => {
   const esc = GQ.esc;
   const hl = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>').replace(/\b([A-Z]{3,})\b/g, '<b>$1</b>');

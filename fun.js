@@ -1,4 +1,4 @@
-/* Talent Arena: original avatars ("Dream Jobs"), answer shapes and synthesized sounds. All drawn/generated here. */
+/* Brainquake: original avatars ("Dream Jobs"), answer shapes and synthesized sounds. All drawn/generated here. */
 const FUN = (() => {
   // ---------- avatars: original "Dream Job" characters, all drawn here ----------
   const BUD = [

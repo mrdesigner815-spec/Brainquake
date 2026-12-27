@@ -1,4 +1,4 @@
-/* Talent Arena: shared helpers (public, no secrets: the key below is Supabase's public "anon" key; all data is protected server-side). */
+/* Brainquake: shared helpers (public, no secrets: the key below is Supabase's public "anon" key; all data is protected server-side). */
 const GQ = (() => {
   const URL_ = 'https://wupaknfphtvowaskdban.supabase.co';
   const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1cGFrbmZwaHR2b3dhc2tkYmFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxMjQ5NTMsImV4cCI6MjEwOTcwMDk1M30.1-pSyLW3vgjEWoVnAe2tvXlcjuaxvR1xNuM7Q78wFlY';
@@ -128,7 +128,7 @@ const GQ = (() => {
   function renderChannel(el) {
     el.innerHTML = `
       <section class="card about" aria-labelledby="ab-t">
-        <h2 id="ab-t">How to play in Talent Arena</h2>
+        <h2 id="ab-t">How to play in Brainquake</h2>
         <ol class="howto">
           <li><span>📷</span><div><b>Scan the QR</b><small>Use your iPad camera on the teacher\'s screen. The code fills in by itself.</small></div></li>
           <li><span>🧑‍🚀</span><div><b>Pick your dream job</b><small>Type your name and choose the job you dream of. You will appear on the screen.</small></div></li>
