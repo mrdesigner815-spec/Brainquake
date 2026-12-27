@@ -468,7 +468,8 @@ function paintBar(){
   $('#qStreak').textContent = st.streak >= 2 ? `🔥${st.streak}` : '';
   $('#qBar').style.width = (st.answered / st.total * 100) + '%';
   const d = $('#qDots');
-  d.innerHTML = ordOf().map((i, k) => { const a = ansOf(i); return `<button type="button" class="dot ${a === true ? 'ok' : a === false ? 'bad' : ''} ${i === cur ? 'cur' : ''}" data-i="${i}" aria-label="Question ${k+1}">${k+1}</button>`; }).join('');
+  const dh = ordOf().map((i, k) => { const a = ansOf(i); return `<button type="button" class="dot ${a === true ? 'ok' : a === false ? 'bad' : ''} ${i === cur ? 'cur' : ''}" data-i="${i}" aria-label="Question ${k+1}">${k+1}</button>`; }).join('');
+  if (d.dataset.h === dh) return; d.dataset.h = dh; d.innerHTML = dh;
   $$('.dot', d).forEach(b => b.onclick = () => { cur = +b.dataset.i; renderQ(); window.scrollTo({top:0,behavior:'smooth'}); });
 }
 async function pick(val){
