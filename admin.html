@@ -673,7 +673,7 @@ function setStage(qi, html){
 function renderStage(){
   const h = D.host, q = h.q, st = $('#stage'), P = D.players, total = D.total;
   const key = h.q_index + ':' + h.phase;
-  if (h.phase !== 'board') stopBoardTimer();
+  if (h.phase !== 'board' && h.phase !== 'reveal') stopBoardTimer();
   if (h.phase === 'lobby' || D.session.status === 'ended') { clearInterval(stageT); return; }
   if (h.phase === 'question') {
     S.startsAt = Date.now() + Math.max(0, h.starts_in || 0) * 1000;
@@ -695,9 +695,24 @@ function renderStage(){
     setStage(h.q_index, `<div class="sg-top"><span class="qtype">Question ${h.q_index + 1} / ${total}</span>${q.gold ? '<span class="gold">⭐ ×2</span>' : ''}<span class="grow"></span>
         <button class="btn primary" id="sgBoard" type="button">Leaderboard →</button></div>
       ${ANS.exHTML(q)}<h2 class="sg-q en">${ANS.hl(q.q)}</h2>${chartHTML(q, h)}
-      ${h.expl ? `<div class="clue big"><b>💡 Explanation</b><div>${esc(h.expl)}</div></div>` : ''}`);
+      ${h.expl ? `<div class="clue big"><b>💡 Explanation</b><div>${esc(h.expl)}</div></div>` : ''}
+      <div class="next-bar" id="sgRevWrap"><span>Leaderboard in <b id="sgRevSec">7</b> s</span><span class="trk"><i id="sgRevBar"></i></span><button class="btn ghost sm" id="sgRevStay" type="button">⏸ Stay here</button></div>`);
     if (first) THEMES.burst(st, D.session.theme, h.q_index);
-    $('#sgBoard').onclick = () => control('board');
+    $('#sgBoard').onclick = () => { stopBoardTimer(); control('board'); };
+    if (S.revStay === key) { const w = $('#sgRevWrap'); if (w) w.innerHTML = '<span class="muted">⏸ Staying on this answer. Press Leaderboard when you are ready.</span>'; }
+    else if (first || !S.boardT) {
+      stopBoardTimer();
+      let until = Date.now() + REVEAL_MS, prev = Date.now();
+      const revKey = key;
+      const tickRev = () => {
+        const now = Date.now(); if (D.session.status === 'paused') until += now - prev; prev = now;
+        const l = Math.max(0, until - now), bar = $('#sgRevBar'), sec = $('#sgRevSec');
+        if (bar) bar.style.transform = `scaleX(${l / REVEAL_MS})`; if (sec) sec.textContent = Math.ceil(l / 1000);
+        if (l <= 0) { stopBoardTimer(); if (D.host.phase === 'reveal' && S.key === revKey) control('board'); }
+      };
+      S.boardT = setInterval(tickRev, 200); tickRev();
+    }
+    $('#sgRevStay').onclick = () => { stopBoardTimer(); S.revStay = key; const w = $('#sgRevWrap'); if (w) w.innerHTML = '<span class="muted">⏸ Staying on this answer. Press Leaderboard when you are ready.</span>'; };
   } else if (h.phase === 'board') {
     const top = P.slice(0, 5), last = h.q_index + 1 >= total, ld = top[0], hasLead = ld && (ld.points || 0) > 0;
     const newLead = hasLead && S.lastLeader && S.lastLeader !== ld.id;
@@ -708,16 +723,16 @@ function renderStage(){
       ${cheer}<ol class="sg-board">${top.map((p, i) => `<li class="${i === 0 && hasLead ? 'lead' : ''}" style="--w:${Math.max(8, (p.points || 0) / Math.max(1, top[0].points || 1) * 100)}%;animation-delay:${i * .12}s">
         <span class="r">${i+1}</span>${FUN.avatar(p.avatar, 52)}<span class="n">${esc(p.name)}</span>${p.streak >= 2 ? `<span class="fire">🔥${p.streak}</span>` : ''}<span class="bar"><i></i></span><span class="v">${(p.points||0).toLocaleString('en')}</span></li>`).join('')}</ol>
       ${P.length > 5 ? `<p class="muted" style="text-align:center">+ ${P.length - 5} more students can see their rank on their iPads</p>` : ''}
-      <div class="next-bar" id="sgNextWrap"><span>${last ? 'Final results' : 'Next question'} in <b id="sgNextSec">20</b> s</span><span class="trk"><i id="sgNextBar"></i></span><button class="btn ghost sm" id="sgStay" type="button">⏸ Stay here</button></div>`);
+      <div class="next-bar" id="sgNextWrap"><span>${last ? 'Final results' : 'Next question'} in <b id="sgNextSec">7</b> s</span><span class="trk"><i id="sgNextBar"></i></span><button class="btn ghost sm" id="sgStay" type="button">⏸ Stay here</button></div>`);
     $('#sgNext').onclick = () => { stopBoardTimer(); control('next'); };
     if (hasLead) { FUN.sfx('fanfare'); confetti(170); setTimeout(() => FUN.sfx('win'), 1500); } else FUN.sfx('pop');
     stopBoardTimer();
-    let until = Date.now() + 20000, prev = Date.now();
+    let until = Date.now() + BOARD_MS, prev = Date.now();
     const boardKey = key;
     const tickBoard = () => {
       const now = Date.now(); if (D.session.status === 'paused') until += now - prev; prev = now;
       const l = Math.max(0, until - now), bar = $('#sgNextBar'), sec = $('#sgNextSec');
-      if (bar) bar.style.transform = `scaleX(${l / 20000})`; if (sec) sec.textContent = Math.ceil(l / 1000);
+      if (bar) bar.style.transform = `scaleX(${l / BOARD_MS})`; if (sec) sec.textContent = Math.ceil(l / 1000);
       if (l <= 0) { stopBoardTimer(); if (D.host.phase === 'board' && S.key === boardKey) control('next'); }
     };
     S.boardT = setInterval(tickBoard, 200); tickBoard();
@@ -732,6 +747,7 @@ function boomFX(){
   st.appendChild(d); FUN.sfx('boom'); setTimeout(() => FUN.sfx('bad'), 250); setTimeout(() => d.remove(), 1900);
 }
 const CHEERS = ['is leading the arena!', 'is on fire!', 'is unstoppable!', 'keeps the crown!', 'is the champion so far!', 'is a superstar!'];
+const REVEAL_MS = 7000, BOARD_MS = 7000;
 function stopBoardTimer(){ if (S.boardT) { clearInterval(S.boardT); S.boardT = null; } }
 function paintQuestion(){
   const h = D.host, q = h.q, st = $('#stage'), now = Date.now();
