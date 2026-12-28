@@ -16,7 +16,7 @@ const GQ = (() => {
     TIME_UP: 'Time is up.',
     FINISHED: 'You have finished the quiz.',
     NO_PLAYER: 'Your session ended. Please join again.',
-    KICKED: 'Your teacher removed you because your name is not suitable. Please join again with your real name, for example: Faisal, Omar, Abdullah, Khalid Ahmed, or محمد.',
+    KICKED: 'Your teacher removed you from this challenge. Please join again with your real first and family name, for example: Faisal Alqahtani or محمد الملحم.',
     AUTH: 'Your teacher session ended. Please log in again.',
     LOCKED: 'Too many wrong tries. Wait 5 minutes, then try again.',
     WEAK: 'The password must have 6 characters or more.',
